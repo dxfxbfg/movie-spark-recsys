@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>榜单与分布</h1>
+<p class="lead">按评分数排出热门影片，按平均分排出高口碑影片，并观察用户活跃度的长尾形态。</p>
+
+<div class="grid">
+  <section class="card">
+    <h2>热门影片 Top 20（按评分数）</h2>
+    <table class="table">
+      <thead><tr><th>#</th><th>片名</th><th>评分数</th><th>平均分</th></tr></thead>
+      <tbody>
+      {% for m in stats.top_movies %}
+        <tr><td>{{ loop.index }}</td><td class="title">{{ m.title }}</td><td>{{ m.count|compact }}</td><td>{{ m.avg }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>高口碑影片 Top 20（评分数 ≥ 100）</h2>
+    <table class="table">
+      <thead><tr><th>#</th><th>片名</th><th>平均分</th><th>评分数</th></tr></thead>
+      <tbody>
+      {% for m in stats.top_rated %}
+        <tr><td>{{ loop.index }}</td><td class="title">{{ m.title }}</td><td>{{ m.avg }}</td><td>{{ m.count|compact }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<div class="grid">
+  <section class="card">
+    <h2>用户评分数量分布</h2>
+    <div id="activity" class="chart"></div>
+  </section>
+  <section class="card">
+    <h2>各类型平均评分</h2>
+    <div id="genreavg" class="chart"></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+const stats = {{ stats|tojson }};
+const axisStyle = {axisLine:{lineStyle:{color:'#c9d2e0'}}, axisLabel:{color:'#5b6779'}};
+
+const activity = echarts.init(document.getElementById('activity'));
+activity.setOption({
+  grid:{left:60,right:20,top:20,bottom:40},
+  tooltip:{trigger:'axis'},
+  xAxis:{type:'category', data:stats.user_activity.map(d=>d.bucket), ...axisStyle},
+  yAxis:{type:'value', splitLine:{lineStyle:{color:'#eef1f6'}}, axisLabel:{color:'#5b6779'}},
+  series:[{type:'bar', data:stats.user_activity.map(d=>d.users), itemStyle:{color:'#2563eb', borderRadius:[4,4,0,0]}, barWidth:'50%'}]
+});
+
+const g = stats.genres.slice().sort((a,b)=>a.avg-b.avg);
+const genreavg = echarts.init(document.getElementById('genreavg'));
+genreavg.setOption({
+  grid:{left:90,right:40,top:10,bottom:20},
+  tooltip:{trigger:'axis'},
+  xAxis:{type:'value', min:3.0, max:4.0, splitLine:{lineStyle:{color:'#eef1f6'}}, axisLabel:{color:'#5b6779'}},
+  yAxis:{type:'category', data:g.map(d=>d.genre), ...axisStyle},
+  series:[{type:'bar', data:g.map(d=>d.avg), itemStyle:{color:'#f59e0b', borderRadius:[0,4,4,0]}}]
+});
+</script>
+{% endblock %}

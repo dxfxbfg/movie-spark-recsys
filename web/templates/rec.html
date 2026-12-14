@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>个性化推荐</h1>
+<p class="lead">选择一位用户，对比 ItemCF 协同过滤与 ALS 矩阵分解给出的推荐，并查看离线评估指标。</p>
+
+<div class="users">
+  {% for c in cases %}
+  <a class="chip {{ 'on' if case and c.user == case.user }}" href="/rec?user={{ c.user }}">用户 {{ c.user }}（{{ c.count }} 条评分）</a>
+  {% endfor %}
+</div>
+
+{% if case %}
+<div class="grid">
+  <section class="card">
+    <h2>用户 {{ case.user }} 的高分记录</h2>
+    <table class="table">
+      <thead><tr><th>片名</th><th>评分</th></tr></thead>
+      <tbody>
+      {% for h in case.history %}
+        <tr><td class="title">{{ h.title }}</td><td>{{ h.rating }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>ItemCF 推荐 Top 10</h2>
+    <table class="table">
+      <thead><tr><th>#</th><th>片名</th><th>推荐依据</th><th>得分</th></tr></thead>
+      <tbody>
+      {% for r in case.itemcf %}
+        <tr><td>{{ loop.index }}</td><td class="title">{{ r.title }}</td><td class="muted small">{{ r.why }}</td><td>{{ r.score }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<section class="card wide">
+  <h2>ALS 推荐 Top 10（rank = {{ data.best_rank }}，已过滤冷门片）</h2>
+  <table class="table">
+    <thead><tr><th>#</th><th>片名</th><th>预测评分</th></tr></thead>
+    <tbody>
+    {% for r in case.als %}
+      <tr><td>{{ loop.index }}</td><td class="title">{{ r.title }}</td><td>{{ r.score }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<section class="card wide">
+  <h2>离线评估</h2>
+  <p class="muted small">按用户时间顺序取最后 20% 的评分作为测试集，
+    精确率取推荐 10 部中命中测试集的比例，对所有有测试记录的用户求平均。</p>
+  <table class="table">
+    <thead><tr><th>方法</th><th>参数</th><th>Precision@10</th><th>过滤冷门片后</th><th>RMSE</th></tr></thead>
+    <tbody>
+      <tr><td>热门基线</td><td>训练集评分数前 10</td><td>{{ data.popularity.precision }}</td><td>—</td><td>—</td></tr>
+      <tr><td>ItemCF</td><td>候选 {{ data.itemcf.top_items }} 部、邻居 {{ data.itemcf.neighbors }}、共现 ≥ {{ data.itemcf.min_cooc }}</td><td>{{ data.itemcf.precision }}</td><td>—</td><td>—</td></tr>
+      {% for a in data.als %}
+      <tr><td>ALS</td><td>rank = {{ a.rank }}，regParam = 0.1</td><td>{{ a.precision }}</td><td>{{ a.precision_hot }}</td><td>{{ a.rmse }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

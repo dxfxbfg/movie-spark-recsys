@@ -1,0 +1,586 @@
+{
+ "kpi": {
+  "ratings": 1000209,
+  "users": 6040,
+  "movies": 3706,
+  "avg_rating": 3.582,
+  "sparsity": 4.47
+ },
+ "rating_dist": [
+  {
+   "rating": 1,
+   "count": 56174
+  },
+  {
+   "rating": 2,
+   "count": 107557
+  },
+  {
+   "rating": 3,
+   "count": 261197
+  },
+  {
+   "rating": 4,
+   "count": 348971
+  },
+  {
+   "rating": 5,
+   "count": 226310
+  }
+ ],
+ "monthly": [
+  {
+   "month": "2000-04",
+   "count": 11100
+  },
+  {
+   "month": "2000-05",
+   "count": 65609
+  },
+  {
+   "month": "2000-06",
+   "count": 54835
+  },
+  {
+   "month": "2000-07",
+   "count": 88525
+  },
+  {
+   "month": "2000-08",
+   "count": 184751
+  },
+  {
+   "month": "2000-09",
+   "count": 52017
+  },
+  {
+   "month": "2000-10",
+   "count": 43201
+  },
+  {
+   "month": "2000-11",
+   "count": 288449
+  },
+  {
+   "month": "2000-12",
+   "count": 115595
+  },
+  {
+   "month": "2001-01",
+   "count": 18553
+  },
+  {
+   "month": "2001-02",
+   "count": 8218
+  },
+  {
+   "month": "2001-03",
+   "count": 6013
+  },
+  {
+   "month": "2001-04",
+   "count": 5138
+  },
+  {
+   "month": "2001-05",
+   "count": 5072
+  },
+  {
+   "month": "2001-06",
+   "count": 4944
+  },
+  {
+   "month": "2001-07",
+   "count": 4685
+  },
+  {
+   "month": "2001-08",
+   "count": 4551
+  },
+  {
+   "month": "2001-09",
+   "count": 3020
+  },
+  {
+   "month": "2001-10",
+   "count": 2271
+  },
+  {
+   "month": "2001-11",
+   "count": 2700
+  },
+  {
+   "month": "2001-12",
+   "count": 3526
+  },
+  {
+   "month": "2002-01",
+   "count": 3256
+  },
+  {
+   "month": "2002-02",
+   "count": 2476
+  },
+  {
+   "month": "2002-03",
+   "count": 2423
+  },
+  {
+   "month": "2002-04",
+   "count": 2870
+  },
+  {
+   "month": "2002-05",
+   "count": 1798
+  },
+  {
+   "month": "2002-06",
+   "count": 1765
+  },
+  {
+   "month": "2002-07",
+   "count": 1898
+  },
+  {
+   "month": "2002-08",
+   "count": 2110
+  },
+  {
+   "month": "2002-09",
+   "count": 1293
+  },
+  {
+   "month": "2002-10",
+   "count": 1019
+  },
+  {
+   "month": "2002-11",
+   "count": 1912
+  },
+  {
+   "month": "2002-12",
+   "count": 1263
+  },
+  {
+   "month": "2003-01",
+   "count": 1854
+  },
+  {
+   "month": "2003-02",
+   "count": 1491
+  },
+  {
+   "month": "2003-03",
+   "count": 8
+  }
+ ],
+ "user_activity": [
+  {
+   "bucket": "1-20",
+   "users": 86
+  },
+  {
+   "bucket": "21-50",
+   "users": 1707
+  },
+  {
+   "bucket": "51-100",
+   "users": 1338
+  },
+  {
+   "bucket": "101-200",
+   "users": 1331
+  },
+  {
+   "bucket": "201-500",
+   "users": 1182
+  },
+  {
+   "bucket": "500+",
+   "users": 396
+  }
+ ],
+ "genres": [
+  {
+   "genre": "Comedy",
+   "count": 356580,
+   "avg": 3.522
+  },
+  {
+   "genre": "Drama",
+   "count": 354529,
+   "avg": 3.766
+  },
+  {
+   "genre": "Action",
+   "count": 257457,
+   "avg": 3.491
+  },
+  {
+   "genre": "Thriller",
+   "count": 189680,
+   "avg": 3.57
+  },
+  {
+   "genre": "Sci-Fi",
+   "count": 157294,
+   "avg": 3.467
+  },
+  {
+   "genre": "Romance",
+   "count": 147523,
+   "avg": 3.607
+  },
+  {
+   "genre": "Adventure",
+   "count": 133953,
+   "avg": 3.477
+  },
+  {
+   "genre": "Crime",
+   "count": 79541,
+   "avg": 3.709
+  },
+  {
+   "genre": "Horror",
+   "count": 76386,
+   "avg": 3.215
+  },
+  {
+   "genre": "Children's",
+   "count": 72186,
+   "avg": 3.422
+  },
+  {
+   "genre": "War",
+   "count": 68527,
+   "avg": 3.893
+  },
+  {
+   "genre": "Animation",
+   "count": 43293,
+   "avg": 3.685
+  },
+  {
+   "genre": "Musical",
+   "count": 41533,
+   "avg": 3.666
+  },
+  {
+   "genre": "Mystery",
+   "count": 40178,
+   "avg": 3.668
+  },
+  {
+   "genre": "Fantasy",
+   "count": 36301,
+   "avg": 3.447
+  },
+  {
+   "genre": "Western",
+   "count": 20683,
+   "avg": 3.638
+  },
+  {
+   "genre": "Film-Noir",
+   "count": 18261,
+   "avg": 4.075
+  },
+  {
+   "genre": "Documentary",
+   "count": 7910,
+   "avg": 3.933
+  }
+ ],
+ "top_movies": [
+  {
+   "item": 2858,
+   "title": "American Beauty (1999)",
+   "count": 3428,
+   "avg": 4.317
+  },
+  {
+   "item": 260,
+   "title": "Star Wars: Episode IV - A New Hope (1977)",
+   "count": 2991,
+   "avg": 4.454
+  },
+  {
+   "item": 1196,
+   "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+   "count": 2990,
+   "avg": 4.293
+  },
+  {
+   "item": 1210,
+   "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+   "count": 2883,
+   "avg": 4.023
+  },
+  {
+   "item": 480,
+   "title": "Jurassic Park (1993)",
+   "count": 2672,
+   "avg": 3.764
+  },
+  {
+   "item": 2028,
+   "title": "Saving Private Ryan (1998)",
+   "count": 2653,
+   "avg": 4.337
+  },
+  {
+   "item": 589,
+   "title": "Terminator 2: Judgment Day (1991)",
+   "count": 2649,
+   "avg": 4.059
+  },
+  {
+   "item": 2571,
+   "title": "Matrix, The (1999)",
+   "count": 2590,
+   "avg": 4.316
+  },
+  {
+   "item": 1270,
+   "title": "Back to the Future (1985)",
+   "count": 2583,
+   "avg": 3.99
+  },
+  {
+   "item": 593,
+   "title": "Silence of the Lambs, The (1991)",
+   "count": 2578,
+   "avg": 4.352
+  },
+  {
+   "item": 1580,
+   "title": "Men in Black (1997)",
+   "count": 2538,
+   "avg": 3.74
+  },
+  {
+   "item": 1198,
+   "title": "Raiders of the Lost Ark (1981)",
+   "count": 2514,
+   "avg": 4.478
+  },
+  {
+   "item": 608,
+   "title": "Fargo (1996)",
+   "count": 2513,
+   "avg": 4.255
+  },
+  {
+   "item": 2762,
+   "title": "Sixth Sense, The (1999)",
+   "count": 2459,
+   "avg": 4.406
+  },
+  {
+   "item": 110,
+   "title": "Braveheart (1995)",
+   "count": 2443,
+   "avg": 4.235
+  },
+  {
+   "item": 2396,
+   "title": "Shakespeare in Love (1998)",
+   "count": 2369,
+   "avg": 4.127
+  },
+  {
+   "item": 1197,
+   "title": "Princess Bride, The (1987)",
+   "count": 2318,
+   "avg": 4.304
+  },
+  {
+   "item": 527,
+   "title": "Schindler's List (1993)",
+   "count": 2304,
+   "avg": 4.51
+  },
+  {
+   "item": 1617,
+   "title": "L.A. Confidential (1997)",
+   "count": 2288,
+   "avg": 4.219
+  },
+  {
+   "item": 1265,
+   "title": "Groundhog Day (1993)",
+   "count": 2278,
+   "avg": 3.953
+  }
+ ],
+ "top_rated": [
+  {
+   "item": 2019,
+   "title": "Seven Samurai (The Magnificent Seven) (Shichinin no samurai) (1954)",
+   "count": 628,
+   "avg": 4.561
+  },
+  {
+   "item": 318,
+   "title": "Shawshank Redemption, The (1994)",
+   "count": 2227,
+   "avg": 4.555
+  },
+  {
+   "item": 858,
+   "title": "Godfather, The (1972)",
+   "count": 2223,
+   "avg": 4.525
+  },
+  {
+   "item": 745,
+   "title": "Close Shave, A (1995)",
+   "count": 657,
+   "avg": 4.521
+  },
+  {
+   "item": 50,
+   "title": "Usual Suspects, The (1995)",
+   "count": 1783,
+   "avg": 4.517
+  },
+  {
+   "item": 527,
+   "title": "Schindler's List (1993)",
+   "count": 2304,
+   "avg": 4.51
+  },
+  {
+   "item": 1148,
+   "title": "Wrong Trousers, The (1993)",
+   "count": 882,
+   "avg": 4.508
+  },
+  {
+   "item": 922,
+   "title": "Sunset Blvd. (a.k.a. Sunset Boulevard) (1950)",
+   "count": 470,
+   "avg": 4.491
+  },
+  {
+   "item": 1198,
+   "title": "Raiders of the Lost Ark (1981)",
+   "count": 2514,
+   "avg": 4.478
+  },
+  {
+   "item": 904,
+   "title": "Rear Window (1954)",
+   "count": 1050,
+   "avg": 4.476
+  },
+  {
+   "item": 1178,
+   "title": "Paths of Glory (1957)",
+   "count": 230,
+   "avg": 4.474
+  },
+  {
+   "item": 260,
+   "title": "Star Wars: Episode IV - A New Hope (1977)",
+   "count": 2991,
+   "avg": 4.454
+  },
+  {
+   "item": 1212,
+   "title": "Third Man, The (1949)",
+   "count": 480,
+   "avg": 4.452
+  },
+  {
+   "item": 750,
+   "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1963)",
+   "count": 1367,
+   "avg": 4.45
+  },
+  {
+   "item": 720,
+   "title": "Wallace & Gromit: The Best of Aardman Animation (1996)",
+   "count": 438,
+   "avg": 4.427
+  },
+  {
+   "item": 1207,
+   "title": "To Kill a Mockingbird (1962)",
+   "count": 928,
+   "avg": 4.426
+  },
+  {
+   "item": 3435,
+   "title": "Double Indemnity (1944)",
+   "count": 551,
+   "avg": 4.416
+  },
+  {
+   "item": 912,
+   "title": "Casablanca (1942)",
+   "count": 1669,
+   "avg": 4.413
+  },
+  {
+   "item": 2762,
+   "title": "Sixth Sense, The (1999)",
+   "count": 2459,
+   "avg": 4.406
+  },
+  {
+   "item": 3030,
+   "title": "Yojimbo (1961)",
+   "count": 215,
+   "avg": 4.405
+  }
+ ],
+ "gender": [
+  {
+   "gender": "F",
+   "count": 246440
+  },
+  {
+   "gender": "M",
+   "count": 753769
+  }
+ ],
+ "age": [
+  {
+   "age": 1,
+   "count": 27211,
+   "avg": 3.55
+  },
+  {
+   "age": 18,
+   "count": 183536,
+   "avg": 3.508
+  },
+  {
+   "age": 25,
+   "count": 395556,
+   "avg": 3.545
+  },
+  {
+   "age": 35,
+   "count": 199003,
+   "avg": 3.618
+  },
+  {
+   "age": 45,
+   "count": 83633,
+   "avg": 3.638
+  },
+  {
+   "age": 50,
+   "count": 72490,
+   "avg": 3.715
+  },
+  {
+   "age": 56,
+   "count": 38780,
+   "avg": 3.767
+  }
+ ]
+}

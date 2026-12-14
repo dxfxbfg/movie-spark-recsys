@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>电影评分分析与推荐系统</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-title">电影数据分析</div>
+      <div class="brand-sub">MovieLens 1M · Spark</div>
+    </div>
+    <nav>
+      <a href="/" class="{{ 'on' if page == 'index' }}">数据概览</a>
+      <a href="/rank" class="{{ 'on' if page == 'rank' }}">榜单与分布</a>
+      <a href="/rec" class="{{ 'on' if page == 'rec' }}">个性化推荐</a>
+    </nav>
+    <div class="side-foot">数据源：MovieLens 1M<br>计算：Hadoop HDFS + Spark</div>
+  </aside>
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% block script %}{% endblock %}
+</body>
+</html>

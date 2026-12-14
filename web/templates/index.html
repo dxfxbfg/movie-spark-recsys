@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>数据概览</h1>
+<p class="lead">对 {{ kpi.ratings|compact }} 条评分记录做整体统计，观察评分分布、类型构成与时间趋势。</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="kpi-label">评分记录</div><div class="kpi-value">{{ kpi.ratings|compact }}</div></div>
+  <div class="kpi"><div class="kpi-label">用户数</div><div class="kpi-value">{{ kpi.users|compact }}</div></div>
+  <div class="kpi"><div class="kpi-label">电影数</div><div class="kpi-value">{{ kpi.movies|compact }}</div></div>
+  <div class="kpi"><div class="kpi-label">平均评分</div><div class="kpi-value">{{ kpi.avg_rating }}</div></div>
+  <div class="kpi"><div class="kpi-label">评分矩阵密度</div><div class="kpi-value">{{ kpi.sparsity }}%</div></div>
+</div>
+
+<div class="grid">
+  <section class="card">
+    <h2>评分值分布</h2>
+    <div id="rating" class="chart"></div>
+  </section>
+  <section class="card">
+    <h2>类型评分数（前 12）</h2>
+    <div id="genre" class="chart"></div>
+  </section>
+</div>
+
+<section class="card wide">
+  <h2>逐月评分量</h2>
+  <div id="monthly" class="chart tall"></div>
+</section>
+
+<div class="grid">
+  <section class="card">
+    <h2>用户性别构成</h2>
+    <div id="gender" class="chart small"></div>
+  </section>
+  <section class="card">
+    <h2>年龄段平均评分</h2>
+    <div id="age" class="chart small"></div>
+  </section>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+const stats = {{ stats|tojson }};
+const axisStyle = {axisLine:{lineStyle:{color:'#c9d2e0'}}, axisLabel:{color:'#5b6779'}};
+
+const rating = echarts.init(document.getElementById('rating'));
+rating.setOption({
+  grid:{left:50,right:20,top:20,bottom:30},
+  tooltip:{trigger:'axis'},
+  xAxis:{type:'category', data:stats.rating_dist.map(d=>d.rating+' 星'), ...axisStyle},
+  yAxis:{type:'value', splitNumber:4, splitLine:{lineStyle:{color:'#eef1f6'}},
+         axisLabel:{color:'#5b6779', formatter:v=>(v/10000)+' 万'}},
+  series:[{type:'bar', data:stats.rating_dist.map(d=>d.count), itemStyle:{color:'#2563eb', borderRadius:[4,4,0,0]}, barWidth:'46%'}]
+});
+
+const genres = stats.genres.slice(0, 12).reverse();
+const genre = echarts.init(document.getElementById('genre'));
+genre.setOption({
+  grid:{left:90,right:30,top:10,bottom:20},
+  tooltip:{trigger:'axis'},
+  xAxis:{type:'value', splitLine:{lineStyle:{color:'#eef1f6'}}, axisLabel:{color:'#5b6779'}},
+  yAxis:{type:'category', data:genres.map(d=>d.genre), ...axisStyle},
+  series:[{type:'bar', data:genres.map(d=>d.count), itemStyle:{color:'#0ea5e9', borderRadius:[0,4,4,0]}}]
+});
+
+const monthly = echarts.init(document.getElementById('monthly'));
+monthly.setOption({
+  grid:{left:60,right:30,top:20,bottom:50},
+  tooltip:{trigger:'axis'},
+  xAxis:{type:'category', data:stats.monthly.map(d=>d.month), ...axisStyle, axisLabel:{color:'#5b6779', rotate:45}},
+  yAxis:{type:'value', splitLine:{lineStyle:{color:'#eef1f6'}}, axisLabel:{color:'#5b6779'}},
+  series:[{type:'line', smooth:true, showSymbol:false, data:stats.monthly.map(d=>d.count),
+           lineStyle:{color:'#7c3aed', width:2},
+           areaStyle:{color:'rgba(124,58,237,0.12)'}}]
+});
+
+const gender = echarts.init(document.getElementById('gender'));
+gender.setOption({
+  tooltip:{trigger:'item'},
+  series:[{type:'pie', radius:['45%','70%'], center:['50%','52%'],
+    label:{formatter:'{b} {d}%', color:'#334155'},
+    data:stats.gender.map(d=>({name:d.gender==='M'?'男':'女', value:d.count})),
+    color:['#2563eb','#f472b6']}]
+});
+
+const ageLabel = {1:'18 以下',18:'18-24',25:'25-34',35:'35-44',45:'45-49',50:'50-55',56:'56 以上'};
+const age = echarts.init(document.getElementById('age'));
+age.setOption({
+  grid:{left:50,right:20,top:20,bottom:40},
+  tooltip:{trigger:'axis'},
+  xAxis:{type:'category', data:stats.age.map(d=>ageLabel[d.age]||d.age), ...axisStyle,
+         axisLabel:{color:'#5b6779', interval:0, fontSize:10}},
+  yAxis:{type:'value', min:3.3, max:3.8, splitLine:{lineStyle:{color:'#eef1f6'}}, axisLabel:{color:'#5b6779'}},
+  series:[{type:'bar', data:stats.age.map(d=>d.avg), itemStyle:{color:'#10b981', borderRadius:[4,4,0,0]}, barWidth:'50%'}]
+});
+</script>
+{% endblock %}
